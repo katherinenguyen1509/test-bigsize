@@ -41,16 +41,25 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http, DaoAuthenticationProvider provider) throws Exception {
-        http
+public SecurityFilterChain filterChain(HttpSecurity http, DaoAuthenticationProvider provider) throws Exception {
+    http
         .csrf(csrf -> csrf.disable())
         .authenticationProvider(provider)
         .authorizeHttpRequests(auth -> auth
-        .requestMatchers("/api/auth/login").permitAll()
-        .anyRequest().authenticated()
+            // Public FE static files + home
+            .requestMatchers(
+                "/", "/index.html",
+                "/css/**", "/js/**", "/assets/**",
+                "/favicon.ico", "/error"
+            ).permitAll()
+
+            // Public auth endpoints
+            .requestMatchers("/api/auth/**").permitAll()
+
+            //  Everything else requires login
+            .anyRequest().authenticated()
         );
 
-        return http.build();
+    return http.build();
     }
-
 }
