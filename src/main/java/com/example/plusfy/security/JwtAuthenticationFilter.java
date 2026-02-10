@@ -63,7 +63,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         UserDetails userDetails =
             userDetailsService.loadUserByUsername(email);
 
-        // ✅ Tạo Authentication
         UsernamePasswordAuthenticationToken authentication =
             new UsernamePasswordAuthenticationToken(
                 userDetails,

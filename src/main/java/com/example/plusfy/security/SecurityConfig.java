@@ -82,7 +82,7 @@ public class SecurityConfig {
             .and()
             .authorizeRequests()
             .antMatchers(
-                "/uploads/**"      // ✅ CHO PHÉP LOAD ẢNH
+                "/uploads/**"
             ).permitAll()
             .antMatchers("/api/auth/**").permitAll()
             .antMatchers("/api/customers/**").hasRole("CUSTOMER")
