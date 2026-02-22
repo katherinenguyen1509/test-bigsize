@@ -1,5 +1,6 @@
 package com.example.plusfy.security;
 
+import com.example.plusfy.model.StaffRole;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -15,7 +16,7 @@ public class UserPrincipal implements UserDetails {
     private final String email;
     private final String password;
     private final String userType;
-    private final String role;
+    private final StaffRole role;
     private final Collection<? extends GrantedAuthority> authorities;
 
     // Constructor for Customer
@@ -29,7 +30,7 @@ public class UserPrincipal implements UserDetails {
     }
 
     // Constructor for Staff
-    public UserPrincipal(Long id, String email, String password, String role) {
+    public UserPrincipal(Long id, String email, String password, StaffRole role) {
         this.id = id;
         this.email = email;
         this.password = password;

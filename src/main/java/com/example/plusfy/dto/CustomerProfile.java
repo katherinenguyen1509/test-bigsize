@@ -34,8 +34,8 @@ public class CustomerProfile {
             .birthDate(customer.getBirthDate())
             .avatarUrl(customer.getAvatarUrl())
             .isActive(customer.getIsActive())
-            .createdAt(customer.getCreateAt())
-            .updatedAt(customer.getUpdateAt())
+            .createdAt(customer.getCreatedAt())
+            .updatedAt(customer.getUpdatedAt())
             .build();
     }
 }
