@@ -1,5 +1,6 @@
 package com.example.plusfy.dto;
 
+import com.example.plusfy.model.StaffRole;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -13,7 +14,7 @@ import lombok.experimental.FieldDefaults;
 public class AuthResponse {
     String token;
     String userType;
-    String role;
+    StaffRole role;
 
     public AuthResponse(String token, String userType) {
         this.token = token;
