@@ -66,7 +66,14 @@ public class SecurityConfig {
     @Bean
     public WebSecurityCustomizer webSecurityCustomizer() {
         return (web) -> web.ignoring()
-            .antMatchers("/uploads/**");
+            .antMatchers("/uploads/**", 
+                        "/", 
+                        "/index.html", 
+                        "/products.html", 
+                        "/product-detail.html",
+                        "/css/**",
+                        "/js/**",
+                        "/assets/**");
     }
 
     @Bean

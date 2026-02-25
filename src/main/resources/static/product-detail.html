@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Oversized Wool Coat - BigSize Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product-detail.css">
+</head>
+<body>
+    <!-- STICKY HEADER -->
+    <header class="header product-header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>Bigsize Fashion</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html#home" class="nav-link">HOME</a>
+                <a href="product-detail.html" class="nav-link">PRODUCTS</a>
+                <a href="index.html#about" class="nav-link">ABOUT</a>
+            </nav>
+            <div class="header-icons">
+                <button class="icon-btn" title="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <button class="icon-btn" title="Cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                </button>
+                <div class="account-wrap">
+                    <button class="icon-btn" title="Account" id="account-btn" type="button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+
+                    <div id="account-dropdown" class="account-dropdown" role="menu" aria-hidden="true">
+                        <div class="account-dropdown__header">
+                            <img id="account-avatar" class="account-dropdown__avatar" src="assets/image/product-1.jpg"
+                                alt="avatar">
+                            <div class="account-dropdown__name" id="account-name">Guest</div>
+                            <button class="account-dropdown__close" id="account-dropdown-close" aria-label="Close"
+                                type="button">✕</button>
+                        </div>
+
+                        <button class="account-dropdown__item" id="menu-profile" type="button">
+                            <span class="account-dropdown__icon">👤</span> Profile
+                        </button>
+
+                        <button class="account-dropdown__item" id="menu-orders" type="button">
+                            <span class="account-dropdown__icon">🧾</span> My order
+                        </button>
+
+                        <button class="account-dropdown__item danger" id="menu-logout" type="button">
+                            <span class="account-dropdown__icon">⎋</span> Log out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- BREADCRUMB -->
+        <div class="breadcrumb">
+            <div class="breadcrumb-container">
+                <a href="index.html">Home</a>
+                <span class="breadcrumb-sep">/</span>
+                <a href="#">Women</a>
+                <span class="breadcrumb-sep">/</span>
+                <a href="#">Coats & Jackets</a>
+                <span class="breadcrumb-sep">/</span>
+                <span class="current">Premium Oversized Wool Coat</span>
+            </div>
+        </div>
+
+        <!-- PRODUCT DETAIL SECTION -->
+        <section class="product-detail">
+            <div class="product-detail-container">
+                <!-- LEFT COLUMN: IMAGE GALLERY -->
+                <div class="product-gallery">
+                    <!-- MAIN IMAGE -->
+                    <div class="gallery-main">
+                        <div class="main-image-wrapper">
+                            <img id="main-product-image" src="assets/image/product-1.jpg" alt="Premium Oversized Wool Coat" class="main-image">
+                            <div class="zoom-icon">🔍</div>
+                        </div>
+                        <span class="sale-badge-large">SALE</span>
+                    </div>
+
+                    <!-- THUMBNAILS -->
+                    <div class="gallery-thumbnails">
+                        <button class="thumbnail active" data-image="assets/image/product-1.jpg">
+                            <img src="assets/image/product-1.jpg" alt="View 1">
+                        </button>
+                        <button class="thumbnail" data-image="assets/image/product-2.jpg">
+                            <img src="assets/image/product-2.jpg" alt="View 2">
+                        </button>
+                        <button class="thumbnail" data-image="assets/image/product-3.jpg">
+                            <img src="assets/image/product-3.jpg" alt="View 3">
+                        </button>
+                        <button class="thumbnail" data-image="assets/image/product-4.jpg">
+                            <img src="assets/image/product-4.jpg" alt="View 4">
+                        </button>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: PRODUCT INFO -->
+                <div class="product-info-section">
+                    <!-- PRODUCT HEADER -->
+                    <div class="product-header-info">
+                        <span class="product-category">WOMEN'S COLLECTION</span>
+                        <h1 class="product-title">Premium Oversized Wool Coat</h1>
+                    </div>
+
+                    <!-- RATING & REVIEWS -->
+                    <div class="product-rating">
+                        <div class="stars">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star half">★</span>
+                        </div>
+                        <span class="rating-text">(248 reviews)</span>
+                    </div>
+
+                    <!-- PRICE -->
+                    <div class="product-price-section">
+                        <div class="price-wrapper">
+                            <span class="current-price">$189.00</span>
+                            <span class="original-price">$349.00</span>
+                            <span class="discount-badge">-46%</span>
+                        </div>
+                    </div>
+
+                    <!-- DESCRIPTION PREVIEW -->
+                    <p class="product-description">
+                        Experience ultimate comfort and style with our Premium Oversized Wool Coat. Crafted from high-quality wool blend, this timeless piece features a relaxed silhouette perfect for layering. Ideal for big-size fashion enthusiasts seeking elegance and comfort.
+                    </p>
+
+                    <!-- SIZE SELECTION -->
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label class="option-label">
+                                <span>Size</span>
+                                <span class="size-guide-link">(Size Guide)</span>
+                            </label>
+                            <div class="size-selector">
+                                <button class="size-btn" data-size="XL">XL</button>
+                                <button class="size-btn" data-size="2XL">2XL</button>
+                                <button class="size-btn active" data-size="3XL">3XL</button>
+                                <button class="size-btn" data-size="4XL">4XL</button>
+                                <button class="size-btn" data-size="5XL">5XL</button>
+                            </div>
+                        </div>
+
+                        <!-- COLOR SELECTION -->
+                        <div class="option-group">
+                            <label class="option-label">Color</label>
+                            <div class="color-selector">
+                                <button class="color-swatch active" data-color="charcoal" style="background-color: #36454F;" title="Charcoal">
+                                    <span class="color-name">Charcoal</span>
+                                </button>
+                                <button class="color-swatch" data-color="beige" style="background-color: #F5DEB3;" title="Beige">
+                                    <span class="color-name">Beige</span>
+                                </button>
+                                <button class="color-swatch" data-color="navy" style="background-color: #001F3F;" title="Navy">
+                                    <span class="color-name">Navy</span>
+                                </button>
+                                <button class="color-swatch" data-color="camel" style="background-color: #C19A6B;" title="Camel">
+                                    <span class="color-name">Camel</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- QUANTITY SELECTOR -->
+                        <div class="option-group">
+                            <label class="option-label">Quantity</label>
+                            <div class="quantity-selector">
+                                <button class="qty-btn minus" id="qty-minus">−</button>
+                                <input type="number" id="quantity-input" value="1" min="1" max="10" class="qty-input">
+                                <button class="qty-btn plus" id="qty-plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACTION BUTTONS -->
+                    <div class="product-actions">
+                        <button class="btn btn-add-cart btn-primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            ADD TO CART
+                        </button>
+                        <button class="btn btn-buy-now btn-secondary">BUY NOW</button>
+                        <button class="btn btn-wishlist" title="Add to wishlist">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- DELIVERY INFO -->
+                    <div class="delivery-info">
+                        <div class="delivery-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="3" width="15" height="13"></rect>
+                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                            </svg>
+                            <div>
+                                <div class="delivery-label">Free Shipping</div>
+                                <div class="delivery-desc">Orders over $100</div>
+                            </div>
+                        </div>
+
+                        <div class="delivery-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="21 8 21 21 3 21 3 8"></polyline>
+                                <rect x="1" y="3" width="22" height="5"></rect>
+                                <path d="M10 12v4"></path>
+                                <path d="M14 12v4"></path>
+                            </svg>
+                            <div>
+                                <div class="delivery-label">Easy Returns</div>
+                                <div class="delivery-desc">30 days return policy</div>
+                            </div>
+                        </div>
+
+                        <div class="delivery-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10a8 8 0 1 0-16 0c0 6 8 10 8 10z"></path>
+                            </svg>
+                            <div>
+                                <div class="delivery-label">Secure Payment</div>
+                                <div class="delivery-desc">100% secure transactions</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT DETAILS TABS -->
+                    <div class="product-details-tabs">
+                        <button class="tab-btn active" data-tab="description">Description</button>
+                        <button class="tab-btn" data-tab="sizing">Sizing Guide</button>
+                        <button class="tab-btn" data-tab="reviews">Reviews</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TABS CONTENT -->
+        <section class="tabs-content">
+            <div class="tabs-content-container">
+                <!-- DESCRIPTION TAB -->
+                <div id="description" class="tab-content active">
+                    <div class="tab-inner">
+                        <h3 class="tab-title">Product Description</h3>
+                        <p>Our Premium Oversized Wool Coat combines luxury with comfort, designed specifically for those who appreciate quality and style. This statement piece features:</p>
+                        <ul class="features-list">
+                            <li>100% Premium Wool Blend – Warm, durable, and breathable</li>
+                            <li>Relaxed Oversized Fit – Perfect for layering and all-day comfort</li>
+                            <li>Classic Design – Timeless style that works with any wardrobe</li>
+                            <li>Quality Lining – Smooth and durable interior</li>
+                            <li>Multiple Pockets – Functional design with storage</li>
+                            <li>Made for Big Sizes – Thoughtfully tailored for XL-5XL</li>
+                        </ul>
+                        <p><strong>Care Instructions:</strong> Dry clean recommended. For machine wash, use gentle cycle with cold water.</p>
+                    </div>
+                </div>
+
+                <!-- SIZING GUIDE TAB -->
+                <div id="sizing" class="tab-content">
+                    <div class="tab-inner">
+                        <h3 class="tab-title">Sizing Guide</h3>
+                        <p>Find your perfect size using our comprehensive sizing chart:</p>
+                        <table class="sizing-table">
+                            <thead>
+                                <tr>
+                                    <th>Size</th>
+                                    <th>Chest (inches)</th>
+                                    <th>Length (inches)</th>
+                                    <th>Sleeve (inches)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>XL</strong></td>
+                                    <td>46-48</td>
+                                    <td>30</td>
+                                    <td>33</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2XL</strong></td>
+                                    <td>48-50</td>
+                                    <td>31</td>
+                                    <td>33.5</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>3XL</strong></td>
+                                    <td>50-52</td>
+                                    <td>32</td>
+                                    <td>34</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>4XL</strong></td>
+                                    <td>52-54</td>
+                                    <td>33</td>
+                                    <td>34.5</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>5XL</strong></td>
+                                    <td>54-56</td>
+                                    <td>34</td>
+                                    <td>35</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- REVIEWS TAB -->
+                <div id="reviews" class="tab-content">
+                    <div class="tab-inner">
+                        <h3 class="tab-title">Customer Reviews</h3>
+                        <div class="review-summary">
+                            <div class="rating-big">
+                                <div class="rating-score">4.7</div>
+                                <div class="rating-stars">
+                                    <span class="star filled">★</span>
+                                    <span class="star filled">★</span>
+                                    <span class="star filled">★</span>
+                                    <span class="star filled">★</span>
+                                    <span class="star half">★</span>
+                                </div>
+                                <div class="rating-count">Based on 248 reviews</div>
+                            </div>
+                        </div>
+                        <div class="reviews-list">
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="review-info">
+                                        <div class="reviewer-name">Sarah Mitchell</div>
+                                        <div class="review-date">2 weeks ago</div>
+                                    </div>
+                                    <div class="review-rating">
+                                        <span class="star filled">★</span>
+                                        <span class="star filled">★</span>
+                                        <span class="star filled">★</span>
+                                        <span class="star filled">★</span>
+                                        <span class="star filled">★</span>
+                                    </div>
+                                </div>
+                                <p class="review-text">Absolutely love this coat! The quality is exceptional and the fit is perfect.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RELATED PRODUCTS -->
+        <section class="related-products">
+            <div class="related-products-container">
+                <h2 class="section-title">You Might Also Like</h2>
+                <div class="related-products-carousel">
+                    <a href="product-detail.html" class="product-card-carousel" style="text-decoration: none; color: inherit;">
+                        <div class="product-image">
+                            <span class="sale-badge">sale</span>
+                            <img src="assets/image/product-2.jpg" alt="Elegant Blazer">
+                        </div>
+                        <div class="product-info">
+                            <p class="product-name">Elegant Structured Blazer</p>
+                            <p class="product-price-discount"><span class="original">$189.00</span> $129.00</p>
+                        </div>
+                    </a>
+
+                    <a href="product-detail.html" class="product-card-carousel" style="text-decoration: none; color: inherit;">
+                        <div class="product-image">
+                            <img src="assets/image/product-3.jpg" alt="Flowing Midi Dress">
+                        </div>
+                        <div class="product-info">
+                            <p class="product-name">Flowing Midi Dress</p>
+                            <p class="product-price">$155.00</p>
+                        </div>
+                    </a>
+
+                    <a href="product-detail.html" class="product-card-carousel" style="text-decoration: none; color: inherit;">
+                        <div class="product-image">
+                            <span class="sale-badge">sale</span>
+                            <img src="assets/image/product-4.jpg" alt="Premium Cashmere Sweater">
+                        </div>
+                        <div class="product-info">
+                            <p class="product-name">Premium Cashmere Sweater</p>
+                            <p class="product-price-discount"><span class="original">$199.00</span> $149.00</p>
+                        </div>
+                    </a>
+
+                    <a href="product-detail.html" class="product-card-carousel" style="text-decoration: none; color: inherit;">
+                        <div class="product-image">
+                            <img src="assets/image/product-5.jpg" alt="Wide-Leg Trousers">
+                        </div>
+                        <div class="product-info">
+                            <p class="product-name">Wide-Leg Trousers</p>
+                            <p class="product-price">$119.00</p>
+                        </div>
+                    </a>
+
+                    <a href="product-detail.html" class="product-card-carousel" style="text-decoration: none; color: inherit;">
+                        <div class="product-image">
+                            <span class="sale-badge">sale</span>
+                            <img src="assets/image/product-6.jpg" alt="Luxe Leather Jacket">
+                        </div>
+                        <div class="product-info">
+                            <p class="product-name">Luxe Leather Jacket</p>
+                            <p class="product-price-discount"><span class="original">$299.00</span> $219.00</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>SHOP</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="product-detail.html">Products</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>COMPANY</h3>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Terms Privacy Cookies</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="js/product-detail.js"></script>
+</body>
+</html>
