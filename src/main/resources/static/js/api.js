@@ -2,47 +2,30 @@
  * API Configuration & HTTP Client
  * Base URL: http://api.bigsizefashion.local/api
  */
-
 const API_BASE_URL = '/api';
 const AUTH_TOKEN_KEY = 'auth_token';
 const USER_KEY = 'user_info';
-
 
 /**
  * HTTP Client - Wrapper cho fetch API
  */
 class ApiClient {
-    /**
-     * GET Request
-     */
     static async get(endpoint) {
         return this._request(endpoint, 'GET');
     }
 
-    /**
-     * POST Request
-     */
     static async post(endpoint, data) {
         return this._request(endpoint, 'POST', data);
     }
 
-    /**
-     * PUT Request
-     */
     static async put(endpoint, data) {
         return this._request(endpoint, 'PUT', data);
     }
 
-    /**
-     * DELETE Request
-     */
     static async delete(endpoint) {
         return this._request(endpoint, 'DELETE');
     }
 
-    /**
-     * Internal request handler
-     */
     static async _request(endpoint, method = 'GET', data = null) {
         const url = `${API_BASE_URL}${endpoint}`;
         
@@ -53,13 +36,11 @@ class ApiClient {
             }
         };
 
-        // Thêm JWT token nếu có
         const token = this.getToken();
         if (token) {
             options.headers['Authorization'] = `Bearer ${token}`;
         }
 
-        // Thêm body cho POST/PUT requests
         if (data) {
             options.body = JSON.stringify(data);
         }
@@ -68,21 +49,14 @@ class ApiClient {
             const response = await fetch(url, options);
             const responseData = await response.json();
 
-<<<<<<< HEAD
+            // Kiểm tra status HTTP + code từ backend (giữ logic chặt chẽ từ api.js 1)
             if (!response.ok) {
-                throw new Error(responseData.message || `HTTP Error: ${response.status}`);
-=======
-            // Kiểm tra status code và code trong response
-            if (!response.ok) {
-                // Nếu code là SUCCESS thì đó là lỗi từ server (status 400, 401, etc)
                 const errorMsg = responseData.message || `HTTP Error: ${response.status}`;
                 throw new Error(errorMsg);
             }
 
-            // Nếu response thành công nhưng code không phải SUCCESS
             if (responseData.code && responseData.code !== 'SUCCESS') {
                 throw new Error(responseData.message || 'Request failed');
->>>>>>> upstream/main
             }
 
             return responseData;
@@ -92,54 +66,31 @@ class ApiClient {
         }
     }
 
-    /**
-     * Lấy token từ localStorage
-     */
     static getToken() {
         return localStorage.getItem(AUTH_TOKEN_KEY);
     }
 
-    /**
-     * Lưu token vào localStorage
-     */
     static setToken(token) {
-        if (token) {
-            localStorage.setItem(AUTH_TOKEN_KEY, token);
-        }
+        if (token) localStorage.setItem(AUTH_TOKEN_KEY, token);
     }
 
-    /**
-     * Xóa token
-     */
     static clearToken() {
         localStorage.removeItem(AUTH_TOKEN_KEY);
     }
 
-    /**
-     * Lưu thông tin user
-     */
     static setUser(user) {
         localStorage.setItem(USER_KEY, JSON.stringify(user));
     }
 
-    /**
-     * Lấy thông tin user
-     */
     static getUser() {
         const user = localStorage.getItem(USER_KEY);
         return user ? JSON.parse(user) : null;
     }
 
-    /**
-     * Xóa thông tin user
-     */
     static clearUser() {
         localStorage.removeItem(USER_KEY);
     }
 
-    /**
-     * Logout: xóa token và user info
-     */
     static logout() {
         this.clearToken();
         this.clearUser();
@@ -147,107 +98,90 @@ class ApiClient {
 }
 
 /**
- * Auth API Endpoints
+ * Auth API Endpoints (merge: giữ endpoint của api.js 1 + thêm Google + recaptchaToken)
  */
 const authApi = {
     /**
-<<<<<<< HEAD
-     * POST /api/auth/login
-     * Body: { userName, password }
-     * Response: { code, message, data: { token } }
-     */
-    login: async (userName, password) => {
-        const response = await ApiClient.post('/auth/login', {
-            userName,
-=======
      * POST /api/auth/customer/login
-     * Body: { email, password }
-     * Response: { code, message, data: { token, userType } }
+     * Body: { email, password, recaptchaToken? }
      */
-    login: async (email, password) => {
-        const response = await ApiClient.post('/auth/customer/login', {
-            email,
->>>>>>> upstream/main
-            password
-        });
+    login: async (email, password, recaptchaToken = null) => {
+        const body = { email, password };
+        if (recaptchaToken) body.recaptchaToken = recaptchaToken;
+
+        const response = await ApiClient.post('/auth/customer/login', body);
         
         if (response.data && response.data.token) {
             ApiClient.setToken(response.data.token);
+            // Nếu backend trả luôn user info → lưu luôn
+            if (response.data.user) {
+                ApiClient.setUser(response.data.user);
+            }
         }
         
         return response;
     },
 
     /**
-<<<<<<< HEAD
-     * POST /api/auth/register
-     * Body: { fullName, email, phone, password }
-     * Response: { code, message, data: null }
-     */
-    register: async (fullName, email, phone, password) => {
-        const response = await ApiClient.post('/auth/register', {
-            fullName,
-            email,
-            phone,
-=======
      * POST /api/auth/customer/register
-     * Body: { fullName, email, phoneNumber, password }
-     * Response: { code, message, data: null }
+     * Body: { fullName, email, phoneNumber, password, recaptchaToken? }
      */
-    register: async (fullName, email, phoneNumber, password) => {
-        const response = await ApiClient.post('/auth/customer/register', {
-            fullName,
-            email,
-            phoneNumber,
->>>>>>> upstream/main
-            password
-        });
-        
+    register: async (fullName, email, phoneNumber, password, recaptchaToken = null) => {
+        const body = { fullName, email, phoneNumber, password };
+        if (recaptchaToken) body.recaptchaToken = recaptchaToken;
+
+        const response = await ApiClient.post('/auth/customer/register', body);
         return response;
     },
 
     /**
-     * Logout
+     * POST /api/auth/google
+     * Body: { credential, recaptchaToken? }
+     * (dùng cho Google Sign-In / Sign-Up)
      */
+    googleAuth: async (credential, recaptchaToken = null) => {
+        const body = { credential };
+        if (recaptchaToken) body.recaptchaToken = recaptchaToken;
+
+        const response = await ApiClient.post('/auth/google', body);
+        
+        if (response.data && response.data.token) {
+            ApiClient.setToken(response.data.token);
+            if (response.data.user) {
+                ApiClient.setUser(response.data.user);
+            }
+        }
+        
+        return response;
+    },
+
     logout: () => {
         ApiClient.logout();
     },
 
-    /**
-     * Check if user is authenticated
-     */
     isAuthenticated: () => {
         return !!ApiClient.getToken();
     },
 
-    /**
-     * Get current user
-     */
     getCurrentUser: () => {
         return ApiClient.getUser();
     }
 };
 
 /**
- * Product API Endpoints (placeholder)
+ * Product API Endpoints
  */
 const productApi = {
-    /**
-     * GET /api/products
-     */
     getAll: async () => {
         return ApiClient.get('/products');
     },
 
-    /**
-     * GET /api/products/:id
-     */
     getById: async (id) => {
         return ApiClient.get(`/products/${id}`);
     }
 };
 
-// Export untuk sử dụng
+// Export
 window.ApiClient = ApiClient;
 window.authApi = authApi;
 window.productApi = productApi;

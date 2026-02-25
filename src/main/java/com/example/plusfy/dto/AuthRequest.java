@@ -13,4 +13,5 @@ import lombok.experimental.FieldDefaults;
 public class AuthRequest {
     private String email;
     private String password;
+    private String recaptchaToken;
 }

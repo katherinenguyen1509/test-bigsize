@@ -10,6 +10,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+import java.util.Optional;
 
 import java.io.File;
 import java.io.IOException;
@@ -55,6 +56,20 @@ public class CustomerService {
         return customerRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Customer not found"));
     }
+
+    public Customer findOrCreateGoogleCustomer(String email, String name) {
+    Optional<Customer> existing = customerRepository.findByEmail(email);
+
+    if (existing.isPresent()) {
+        return existing.get();
+    }
+
+    Customer customer = new Customer();
+    customer.setEmail(email);
+    customer.setFullName(name);
+
+    return customerRepository.save(customer);
+}
 
     @Transactional
     public Customer updateProfile(Long customerId, UpdateProfileRequest req) {

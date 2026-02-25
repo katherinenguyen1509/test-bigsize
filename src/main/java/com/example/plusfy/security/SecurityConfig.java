@@ -64,69 +64,41 @@ public class SecurityConfig {
     }
 
     @Bean
-<<<<<<< HEAD
-public SecurityFilterChain filterChain(HttpSecurity http, DaoAuthenticationProvider provider) throws Exception {
+public WebSecurityCustomizer webSecurityCustomizer() {
+    return (web) -> web.ignoring()
+        .antMatchers("/uploads/**", 
+                    "/", 
+                    "/index.html", 
+                    "/products.html", 
+                    "/product-detail.html",
+                    "/css/**",
+                    "/js/**",
+                    "/assets/**");
+}
+
+@Bean
+public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
     http
-        .csrf(csrf -> csrf.disable())
-        .authenticationProvider(provider)
-        .authorizeHttpRequests(auth -> auth
-            // Public FE static files + home
-            .requestMatchers(
-                "/", "/index.html",
-                "/css/**", "/js/**", "/assets/**",
-                "/favicon.ico", "/error"
-            ).permitAll()
-
-            // Public auth endpoints
-            .requestMatchers("/api/auth/**").permitAll()
-
-            //  Everything else requires login
-            .anyRequest().authenticated()
+        .csrf().disable()
+        .exceptionHandling()
+        .authenticationEntryPoint(authenticationEntryPoint)
+        .accessDeniedHandler(accessDeniedHandler)
+        .and()
+        .sessionManagement()
+        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+        .and()
+        .authorizeRequests()
+        .antMatchers("/uploads/**").permitAll()
+        .antMatchers("/api/auth/**").permitAll()
+        .antMatchers("/api/customers/**").hasRole("CUSTOMER")
+        .antMatchers("/api/staff/**").hasRole("STAFF")
+        .anyRequest().authenticated()
+        .and()
+        .addFilterBefore(
+            jwtAuthenticationFilter,
+            UsernamePasswordAuthenticationFilter.class
         );
-=======
-    public WebSecurityCustomizer webSecurityCustomizer() {
-        return (web) -> web.ignoring()
-            .antMatchers("/uploads/**", 
-                        "/", 
-                        "/index.html", 
-                        "/products.html", 
-                        "/product-detail.html",
-                        "/css/**",
-                        "/js/**",
-                        "/assets/**");
-    }
-
-    @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http
-            .csrf().disable()
-            .exceptionHandling()
-            .authenticationEntryPoint(authenticationEntryPoint)
-            .accessDeniedHandler(accessDeniedHandler)
-            .and()
-            .sessionManagement()
-            .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-            .and()
-            .authorizeRequests()
-            .antMatchers(
-                "/uploads/**"
-            ).permitAll()
-            .antMatchers("/api/auth/**").permitAll()
-            .antMatchers("/api/customers/**").hasRole("CUSTOMER")
-            .antMatchers("/api/staff/**").hasRole("STAFF")
-            .anyRequest().authenticated()
-            .and()
-            .addFilterBefore(
-                jwtAuthenticationFilter,
-                UsernamePasswordAuthenticationFilter.class
-            );
->>>>>>> upstream/main
 
     return http.build();
-    }
-<<<<<<< HEAD
-=======
-
-
->>>>>>> upstream/main
+}
 }
