@@ -91,6 +91,7 @@ class AuthModule {
   async handleLogin(e) {
     e.preventDefault();
 
+<<<<<<< HEAD
     const usernameInput = this.loginForm.querySelector('input[type="text"]');
     const passwordInput = this.loginForm.querySelector('input[type="password"]');
     const submitBtn = this.loginForm.querySelector('button[type="submit"]');
@@ -100,13 +101,28 @@ class AuthModule {
 
     if (!userName || !password) {
       this.showError(this.loginForm, 'Username and password are required');
+=======
+    const emailInput = this.loginForm.querySelector('input[type="email"]') || this.loginForm.querySelector('input[type="text"]');
+    const passwordInput = this.loginForm.querySelector('input[type="password"]');
+    const submitBtn = this.loginForm.querySelector('button[type="submit"]');
+
+    const email = (emailInput?.value || '').trim();
+    const password = (passwordInput?.value || '').trim();
+
+    if (!email || !password) {
+      this.showError(this.loginForm, 'Email and password are required');
+>>>>>>> upstream/main
       return;
     }
 
     try {
       this.setLoading(submitBtn, true);
 
+<<<<<<< HEAD
       const response = await authApi.login(userName, password);
+=======
+      const response = await authApi.login(email, password);
+>>>>>>> upstream/main
 
       // => set fake token để authApi.isAuthenticated() = true (phục vụ demo UI)
       if (!ApiClient.getToken()) {
@@ -115,15 +131,24 @@ class AuthModule {
 
       // lưu user info để hiển thị
       ApiClient.setUser({
+<<<<<<< HEAD
         userName,
         fullName: userName,
         email: `${userName}@gmail.com`,
+=======
+        email,
+        fullName: email,
+>>>>>>> upstream/main
         address: '—',
         avatarUrl: 'assets/image/product-1.jpg',
       });
 
       // phát event để main.js cập nhật UI
+<<<<<<< HEAD
       window.dispatchEvent(new CustomEvent('auth:login', { detail: { userName, response } }));
+=======
+      window.dispatchEvent(new CustomEvent('auth:login', { detail: { email, response } }));
+>>>>>>> upstream/main
 
       // đóng modal + reset form
       this.loginForm.reset();
@@ -144,14 +169,25 @@ class AuthModule {
 
     const fullNameInput = this.registerForm.querySelector('input[type="text"]');
     const emailInput = this.registerForm.querySelector('input[type="email"]');
+<<<<<<< HEAD
+=======
+    const phoneInput = this.registerForm.querySelector('input[type="tel"]');
+>>>>>>> upstream/main
     const passwordInput = this.registerForm.querySelector('input[type="password"]');
     const submitBtn = this.registerForm.querySelector('button[type="submit"]');
 
     const fullName = (fullNameInput?.value || '').trim();
     const email = (emailInput?.value || '').trim();
+<<<<<<< HEAD
     const password = (passwordInput?.value || '').trim();
 
     if (!fullName || !email || !password) {
+=======
+    const phoneNumber = (phoneInput?.value || '').trim();
+    const password = (passwordInput?.value || '').trim();
+
+    if (!fullName || !email || !phoneNumber || !password) {
+>>>>>>> upstream/main
       this.showError(this.registerForm, 'All fields are required');
       return;
     }
@@ -163,7 +199,11 @@ class AuthModule {
 
     try {
       this.setLoading(submitBtn, true);
+<<<<<<< HEAD
       await authApi.register(fullName, email, '', password);
+=======
+      await authApi.register(fullName, email, phoneNumber, password);
+>>>>>>> upstream/main
 
       alert('✓ Registration successful! Please login.');
       this.registerForm.reset();

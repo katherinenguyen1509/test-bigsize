@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - BigSize Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+</head>
+
+<body>
+    <!-- STICKY HEADER -->
+    <header class="header products-header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>Bigsize Fashion</h1>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html#home" class="nav-link">HOME</a>
+
+                <!-- MEN DROPDOWN -->
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link" data-dropdown="men">MEN</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-column">
+                            <a href="#">COAT & JACKETS</a>
+                            <a href="#">TRENCH COAT</a>
+                            <a href="#">DRESSES</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <a href="#">TOPS & BLOUSES</a>
+                            <a href="#">SWEATSHIRTS</a>
+                            <a href="#">PANTS & JEANS</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WOMEN DROPDOWN -->
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link" data-dropdown="women">WOMEN</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-column">
+                            <a href="#">COAT & JACKETS</a>
+                            <a href="#">TRENCH COAT</a>
+                            <a href="#">DRESSES</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <a href="#">TOPS & BLOUSES</a>
+                            <a href="#">SWEATSHIRTS</a>
+                            <a href="#">PANTS & JEANS</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="products.html" class="nav-link active">PRODUCTS</a>
+                <a href="index.html#about" class="nav-link">ABOUT</a>
+            </nav>
+
+            <div class="header-icons">
+                <button class="icon-btn" title="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <button class="icon-btn" title="Cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                </button>
+                <div class="account-wrap">
+                    <button class="icon-btn" title="Account" id="account-btn" type="button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+
+                    <div id="account-dropdown" class="account-dropdown" role="menu" aria-hidden="true">
+                        <div class="account-dropdown__header">
+                            <img id="account-avatar" class="account-dropdown__avatar" src="assets/image/product-1.jpg"
+                                alt="avatar">
+                            <div class="account-dropdown__name" id="account-name">Guest</div>
+                            <button class="account-dropdown__close" id="account-dropdown-close" aria-label="Close"
+                                type="button">✕</button>
+                        </div>
+
+                        <button class="account-dropdown__item" id="menu-profile" type="button">
+                            <span class="account-dropdown__icon">👤</span> Profile
+                        </button>
+
+                        <button class="account-dropdown__item" id="menu-orders" type="button">
+                            <span class="account-dropdown__icon">🧾</span> My order
+                        </button>
+
+                        <button class="account-dropdown__item danger" id="menu-logout" type="button">
+                            <span class="account-dropdown__icon">⎋</span> Log out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- BREADCRUMB -->
+        <div class="breadcrumb">
+            <div class="breadcrumb-container">
+                <a href="index.html">Home</a>
+                <span class="breadcrumb-sep">/</span>
+                <span class="current">Products</span>
+            </div>
+        </div>
+
+        <!-- PAGE TITLE -->
+        <section class="products-hero">
+            <div class="products-hero-content">
+                <h1>Our Collection</h1>
+                <p>Discover our premium selection of big-size fashion</p>
+            </div>
+        </section>
+
+        <!-- PRODUCTS SECTION -->
+        <section class="products-section">
+            <div class="products-container">
+                <!-- SIDEBAR FILTERS -->
+                <aside class="filters-sidebar">
+                    <div class="filters-header">
+                        <h3>Filters</h3>
+                        <button class="filters-toggle" id="filters-toggle" style="display: none;">✕</button>
+                    </div>
+
+                    <!-- PRICE FILTER -->
+                    <div class="filter-group">
+                        <h4 class="filter-title">Price Range</h4>
+                        <div class="price-filter">
+                            <div class="price-inputs">
+                                <input type="number" id="price-min" placeholder="Min" class="price-input" value="0" min="0" max="5000">
+                                <span class="price-separator">—</span>
+                                <input type="number" id="price-max" placeholder="Max" class="price-input" value="5000" min="0" max="5000">
+                            </div>
+                            <input type="range" id="price-slider" min="0" max="5000" value="5000" class="price-slider">
+                            <button class="btn-apply-price">Apply</button>
+                        </div>
+                    </div>
+
+                    <!-- CATEGORY FILTER -->
+                    <div class="filter-group">
+                        <h4 class="filter-title">Categories</h4>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" value="coats" class="category-filter">
+                                <span>Coats & Jackets</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" value="dresses" class="category-filter">
+                                <span>Dresses</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" value="tops" class="category-filter">
+                                <span>Tops & Blouses</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" value="pants" class="category-filter">
+                                <span>Pants & Jeans</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" value="sweaters" class="category-filter">
+                                <span>Sweaters</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- SIZE FILTER -->
+                    <div class="filter-group">
+                        <h4 class="filter-title">Size</h4>
+                        <div class="size-filter-grid">
+                            <label class="size-filter-btn">
+                                <input type="checkbox" value="XL" class="size-filter">
+                                <span>XL</span>
+                            </label>
+                            <label class="size-filter-btn">
+                                <input type="checkbox" value="2XL" class="size-filter">
+                                <span>2XL</span>
+                            </label>
+                            <label class="size-filter-btn">
+                                <input type="checkbox" value="3XL" class="size-filter">
+                                <span>3XL</span>
+                            </label>
+                            <label class="size-filter-btn">
+                                <input type="checkbox" value="4XL" class="size-filter">
+                                <span>4XL</span>
+                            </label>
+                            <label class="size-filter-btn">
+                                <input type="checkbox" value="5XL" class="size-filter">
+                                <span>5XL</span>
+                            </label>
+                            <label class="size-filter-btn">
+                                <input type="checkbox" value="6XL" class="size-filter">
+                                <span>6XL</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- COLOR FILTER -->
+                    <div class="filter-group">
+                        <h4 class="filter-title">Color</h4>
+                        <div class="color-filter-grid">
+                            <label class="color-filter-btn" title="Black">
+                                <input type="checkbox" value="Black" class="color-filter">
+                                <span class="color-dot" style="background-color: #000000;"></span>
+                            </label>
+                            <label class="color-filter-btn" title="White">
+                                <input type="checkbox" value="White" class="color-filter">
+                                <span class="color-dot" style="background-color: #FFFFFF; border: 1px solid #ddd;"></span>
+                            </label>
+                            <label class="color-filter-btn" title="Gray">
+                                <input type="checkbox" value="Gray" class="color-filter">
+                                <span class="color-dot" style="background-color: #808080;"></span>
+                            </label>
+                            <label class="color-filter-btn" title="Beige">
+                                <input type="checkbox" value="Beige" class="color-filter">
+                                <span class="color-dot" style="background-color: #F5DEB3;"></span>
+                            </label>
+                            <label class="color-filter-btn" title="Navy">
+                                <input type="checkbox" value="Navy" class="color-filter">
+                                <span class="color-dot" style="background-color: #001F3F;"></span>
+                            </label>
+                            <label class="color-filter-btn" title="Camel">
+                                <input type="checkbox" value="Camel" class="color-filter">
+                                <span class="color-dot" style="background-color: #C19A6B;"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- RESET FILTERS -->
+                    <button class="btn-reset-filters">Reset All Filters</button>
+                </aside>
+
+                <!-- PRODUCTS GRID -->
+                <div class="products-main">
+                    <!-- PRODUCTS HEADER -->
+                    <div class="products-header-section">
+                        <div class="products-count">
+                            <span id="products-count">Showing <strong>12</strong> products</span>
+                        </div>
+                        <div class="products-sort">
+                            <label for="sort-select">Sort by:</label>
+                            <select id="sort-select" class="sort-dropdown">
+                                <option value="latest">Latest</option>
+                                <option value="popular">Most Popular</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Highest Rated</option>
+                            </select>
+                        </div>
+                        <button class="filter-toggle-mobile" id="filter-toggle-mobile">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="4" y1="6" x2="20" y2="6"></line>
+                                <line x1="4" y1="12" x2="20" y2="12"></line>
+                                <line x1="4" y1="18" x2="20" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- PRODUCTS GRID -->
+                    <div class="products-grid" id="products-grid">
+                        <!-- Products will be loaded dynamically by JavaScript -->
+                    </div>
+
+                    <!-- LOAD MORE BUTTON -->
+                    <div class="load-more-container">
+                        <button class="btn-load-more">Load More Products</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>SHOP</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>COMPANY</h3>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Terms Privacy Cookies</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AUTH MODAL -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">LOGIN</h2>
+                <button class="modal-close" id="modal-close" type="button">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <!-- LOGIN FORM -->
+                <div id="login-form-container" class="form-container active">
+                    <!-- Google Login Button -->
+                    <button class="google-login-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                            <path
+                                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                            <path
+                                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                            <path
+                                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                        </svg>
+                    </button>
+
+                    <div class="divider">Or</div>
+
+                    <!-- Login Form Fields -->
+                    <form id="login-form">
+                        <input type="email" placeholder="Email" class="form-input" required>
+                        <div class="password-wrapper">
+                            <input type="password" placeholder="Password" class="form-input login-password-input"
+                                required>
+                            <button type="button" class="toggle-password login-toggle-password">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="login-options">
+                            <label class="remember-me">
+                                <input type="checkbox">
+                                <span>Remember Me</span>
+                            </label>
+                            <a href="#" class="forgot-password">Forgot your password?</a>
+                        </div>
+
+                        <!-- Sign In Button -->
+                        <button type="submit" class="signin-btn">SIGN IN</button>
+                    </form>
+
+                    <!-- Terms & Sign Up Link -->
+                    <p class="auth-terms">Signing up or for a Mansela account means you agree to the Privacy policy,
+                        Terms of Services and Affiliate Terms.</p>
+                    <p class="signup-link">Don't have an account? <a href="#" id="to-register-btn">Sign Up</a></p>
+                </div>
+
+                <!-- REGISTER FORM -->
+                <div id="register-form-container" class="form-container">
+                    <p class="modal-subtitle">Sign up to Bigsize Fashion</p>
+
+                    <!-- Google Login Button -->
+                    <button class="google-login-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                            <path
+                                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                            <path
+                                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                            <path
+                                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                        </svg>
+                        Sign up with Google
+                    </button>
+
+                    <div class="divider">Or</div>
+
+                    <!-- Register Form Fields -->
+                    <form id="register-form">
+                        <input type="text" placeholder="Full Name" class="form-input" required>
+                        <input type="email" placeholder="E-mail" class="form-input" required>
+                        <input type="tel" placeholder="Phone Number" class="form-input" required>
+                        <div class="password-wrapper">
+                            <input type="password" placeholder="Password" class="form-input register-password-input"
+                                required>
+                            <button type="button" class="toggle-password register-toggle-password">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- reCAPTCHA -->
+                        <div class="recaptcha-wrapper">
+                            <label class="checkbox">
+                                <input type="checkbox" required>
+                                <span>I'm not a robot</span>
+                            </label>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'%3E%3Crect fill='%23f9f9f9' width='200' height='60'/%3E%3C/svg%3E"
+                                alt="reCAPTCHA" class="recaptcha-logo">
+                        </div>
+
+                        <!-- Register Button -->
+                        <button type="submit" class="register-btn">REGISTER</button>
+                    </form>
+
+                    <!-- Login Link -->
+                    <p class="login-link">Already have an account? <a href="#" id="to-login-btn">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTH MODAL -->
+    <div id="auth-modal" class="modal">
+
+                    <!-- Login Form Fields -->
+                    <form id="login-form">
+                        <input type="email" placeholder="Email" class="form-input" required>
+                        <div class="password-wrapper">
+                            <input type="password" placeholder="Password" class="form-input login-password-input"
+                                required>
+                            <button type="button" class="toggle-password login-toggle-password">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="login-options">
+                            <label class="remember-me">
+                                <input type="checkbox">
+                                <span>Remember Me</span>
+                            </label>
+                            <a href="#" class="forgot-password">Forgot your password?</a>
+                        </div>
+
+                        <!-- Sign In Button -->
+                        <button type="submit" class="signin-btn">SIGN IN</button>
+                    </form>
+
+                    <!-- Terms & Sign Up Link -->
+                    <p class="auth-terms">Signing up or for a Mansela account means you agree to the Privacy policy,
+                        Terms of Services and Affiliate Terms.</p>
+                    <p class="signup-link">Don't have an account? <a href="#" id="to-register-btn">Sign Up</a></p>
+                </div>
+
+                <!-- REGISTER FORM -->
+                <div id="register-form-container" class="form-container">
+                    <p class="modal-subtitle">Sign up to Bigsize Fashion</p>
+
+                    <!-- Google Login Button -->
+                    <button class="google-login-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                            <path
+                                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                            <path
+                                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                            <path
+                                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                        </svg>
+                        Sign up with Google
+                    </button>
+
+                    <div class="divider">Or</div>
+
+                    <!-- Register Form Fields -->
+                    <form id="register-form">
+                        <input type="text" placeholder="Full Name" class="form-input" required>
+                        <input type="email" placeholder="E-mail" class="form-input" required>
+                        <input type="tel" placeholder="Phone Number" class="form-input" required>
+                        <div class="password-wrapper">
+                            <input type="password" placeholder="Password" class="form-input register-password-input"
+                                required>
+                            <button type="button" class="toggle-password register-toggle-password">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- reCAPTCHA -->
+                        <div class="recaptcha-wrapper">
+                            <label class="checkbox">
+                                <input type="checkbox" required>
+                                <span>I'm not a robot</span>
+                            </label>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'%3E%3Crect fill='%23f9f9f9' width='200' height='60'/%3E%3C/svg%3E"
+                                alt="reCAPTCHA" class="recaptcha-logo">
+                        </div>
+
+                        <!-- Register Button -->
+                        <button type="submit" class="register-btn">REGISTER</button>
+                    </form>
+
+                    <!-- Login Link -->
+                    <p class="login-link">Already have an account? <a href="#" id="to-login-btn">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+</body>
+
+</html>

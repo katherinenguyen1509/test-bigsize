@@ -68,8 +68,21 @@ class ApiClient {
             const response = await fetch(url, options);
             const responseData = await response.json();
 
+<<<<<<< HEAD
             if (!response.ok) {
                 throw new Error(responseData.message || `HTTP Error: ${response.status}`);
+=======
+            // Kiểm tra status code và code trong response
+            if (!response.ok) {
+                // Nếu code là SUCCESS thì đó là lỗi từ server (status 400, 401, etc)
+                const errorMsg = responseData.message || `HTTP Error: ${response.status}`;
+                throw new Error(errorMsg);
+            }
+
+            // Nếu response thành công nhưng code không phải SUCCESS
+            if (responseData.code && responseData.code !== 'SUCCESS') {
+                throw new Error(responseData.message || 'Request failed');
+>>>>>>> upstream/main
             }
 
             return responseData;
@@ -138,6 +151,7 @@ class ApiClient {
  */
 const authApi = {
     /**
+<<<<<<< HEAD
      * POST /api/auth/login
      * Body: { userName, password }
      * Response: { code, message, data: { token } }
@@ -145,6 +159,15 @@ const authApi = {
     login: async (userName, password) => {
         const response = await ApiClient.post('/auth/login', {
             userName,
+=======
+     * POST /api/auth/customer/login
+     * Body: { email, password }
+     * Response: { code, message, data: { token, userType } }
+     */
+    login: async (email, password) => {
+        const response = await ApiClient.post('/auth/customer/login', {
+            email,
+>>>>>>> upstream/main
             password
         });
         
@@ -156,6 +179,7 @@ const authApi = {
     },
 
     /**
+<<<<<<< HEAD
      * POST /api/auth/register
      * Body: { fullName, email, phone, password }
      * Response: { code, message, data: null }
@@ -165,6 +189,17 @@ const authApi = {
             fullName,
             email,
             phone,
+=======
+     * POST /api/auth/customer/register
+     * Body: { fullName, email, phoneNumber, password }
+     * Response: { code, message, data: null }
+     */
+    register: async (fullName, email, phoneNumber, password) => {
+        const response = await ApiClient.post('/auth/customer/register', {
+            fullName,
+            email,
+            phoneNumber,
+>>>>>>> upstream/main
             password
         });
         
