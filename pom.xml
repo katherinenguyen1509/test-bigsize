@@ -12,28 +12,15 @@
     <artifactId>plusfy</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>plusfy</name>
-    <description>An online shopping platform for plus-size fashion, empowering confidence and style for every body.
-    </description>
-    <url/>
-    <licenses>
-        <license/>
-    </licenses>
-    <developers>
-        <developer/>
-    </developers>
-    <scm>
-        <connection/>
-        <developerConnection/>
-        <tag/>
-        <url/>
-    </scm>
+    <description>An online shopping platform for plus-size fashion, empowering confidence and style for every body.</description>
+
     <properties>
         <java.version>17</java.version>
         <!-- FIX: Override phiên bản Jackson để khắc phục lỗ hổng CVE-2025-52999 -->
         <jackson-bom.version>2.15.4</jackson-bom.version>
     </properties>
+
     <dependencies>
-        <!-- Giữ nguyên tất cả dependencies như cũ -->
         <!-- WEB -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -94,18 +81,24 @@
         </dependency>
 
         <!-- GOOGLE LOGIN -->
-<dependency>
-    <groupId>com.google.api-client</groupId>
-    <artifactId>google-api-client</artifactId>
-    <version>2.2.0</version>
-</dependency>
+        <dependency>
+            <groupId>com.google.api-client</groupId>
+            <artifactId>google-api-client</artifactId>
+            <version>2.2.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.http-client</groupId>
+            <artifactId>google-http-client-gson</artifactId>
+            <version>1.43.3</version>
+        </dependency>
 
-<dependency>
-    <groupId>com.google.http-client</groupId>
-    <artifactId>google-http-client-gson</artifactId>
-    <version>1.43.3</version>
-</dependency>
-
+        <!-- H2 DATABASE (Development) -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>2.2.220</version>
+            <scope>runtime</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -113,6 +106,12 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <!-- Fix lỗi copy resources -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
             </plugin>
         </plugins>
     </build>

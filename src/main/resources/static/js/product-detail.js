@@ -235,28 +235,39 @@ document.addEventListener('DOMContentLoaded', function() {
         addToCartBtn.addEventListener('click', function(e) {
             e.preventDefault();
 
+            // Get product details from page
+            const productName = document.querySelector('.product-title')?.textContent || 'Premium Oversized Wool Coat';
+            const productPrice = parseFloat(document.querySelector('.product-price')?.textContent.replace('$', '') || 189.00);
+            const productImage = document.getElementById('main-product-image')?.src || 'assets/image/product-1.jpg';
+            
             // Collect product data
             const productData = {
-                size: sessionStorage.getItem('selectedSize') || '3XL',
-                color: sessionStorage.getItem('selectedColor') || 'charcoal',
+                productId: 'product-1',
+                name: productName,
+                size: sessionStorage.getItem('selectedSize') || 'M',
+                color: sessionStorage.getItem('selectedColor') || 'Black',
                 quantity: parseInt(document.getElementById('quantity-input').value) || 1,
-                price: 189.00,
-                productName: 'Premium Oversized Wool Coat'
+                price: productPrice,
+                image: productImage
             };
 
-            console.log('Added to cart:', productData);
+            console.log('[v0] Adding to cart:', productData);
 
-            // Show success animation
-            showNotification('✓ Added to cart successfully!');
+            // Add to cart using the global cart object
+            if (typeof cart !== 'undefined') {
+                cart.addItem(productData);
+            }
 
             // Animate button
             const originalText = this.textContent;
-            this.textContent = '✓ Added!';
-            this.style.background = '#2ecc71';
+            this.textContent = '✓ Added to Cart!';
+            this.style.background = 'var(--primary-color)';
+            this.style.opacity = '0.8';
 
             setTimeout(() => {
                 this.textContent = originalText;
                 this.style.background = '';
+                this.style.opacity = '';
             }, 2000);
         });
     }
@@ -273,14 +284,32 @@ document.addEventListener('DOMContentLoaded', function() {
         buyNowBtn.addEventListener('click', function(e) {
             e.preventDefault();
 
-            console.log('Proceeding to checkout...');
-            showNotification('Redirecting to checkout...');
+            // Get product details from page
+            const productName = document.querySelector('.product-title')?.textContent || 'Premium Oversized Wool Coat';
+            const productPrice = parseFloat(document.querySelector('.product-price')?.textContent.replace('$', '') || 189.00);
+            const productImage = document.getElementById('main-product-image')?.src || 'assets/image/product-1.jpg';
+            
+            // Collect product data
+            const productData = {
+                productId: 'product-1',
+                name: productName,
+                size: sessionStorage.getItem('selectedSize') || 'M',
+                color: sessionStorage.getItem('selectedColor') || 'Black',
+                quantity: parseInt(document.getElementById('quantity-input').value) || 1,
+                price: productPrice,
+                image: productImage
+            };
 
-            // Simulate checkout redirect
-            setTimeout(() => {
-                // In a real app, this would redirect to checkout page
-                console.log('Checkout page would load here');
-            }, 1000);
+            console.log('[v0] Buy now - adding to cart:', productData);
+
+            // Add to cart and proceed to checkout
+            if (typeof cart !== 'undefined') {
+                cart.addItem(productData);
+                console.log('[v0] Redirecting to checkout...');
+                setTimeout(() => {
+                    window.location.href = 'checkout.html';
+                }, 500);
+            }
         });
     }
 });

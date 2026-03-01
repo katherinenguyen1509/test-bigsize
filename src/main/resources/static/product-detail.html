@@ -15,22 +15,16 @@
                 <h1>Bigsize Fashion</h1>
             </div>
             <nav class="nav-menu">
-                <a href="index.html#home" class="nav-link">HOME</a>
-                <a href="product-detail.html" class="nav-link">PRODUCTS</a>
-                <a href="index.html#about" class="nav-link">ABOUT</a>
+                <a href="index.html" class="nav-link" data-page="home">HOME</a>
+                <a href="products.html" class="nav-link">PRODUCT</a>
+                <a href="#about" class="nav-link" data-page="about">ABOUT</a>
             </nav>
+
             <div class="header-icons">
                 <button class="icon-btn" title="Search">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="11" cy="11" r="8"></circle>
                         <path d="m21 21-4.35-4.35"></path>
-                    </svg>
-                </button>
-                <button class="icon-btn" title="Cart">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="9" cy="21" r="1"></circle>
-                        <circle cx="20" cy="21" r="1"></circle>
-                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                     </svg>
                 </button>
                 <div class="account-wrap">
@@ -64,6 +58,19 @@
                         </button>
                     </div>
                 </div>
+                <button class="icon-btn" title="Messages">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </button>
+                <button class="icon-btn" title="Cart" style="position: relative;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span id="cart-count" style="display: none;"></span>
+                </button>
             </div>
         </div>
     </header>
@@ -457,7 +464,26 @@
         </div>
     </footer>
 
+    <!-- CART SIDEBAR -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>SHOPPING CART</h2>
+            <button id="cart-close" class="cart-close">×</button>
+        </div>
+        <div id="cart-items" class="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">$0.00</span>
+            </div>
+            <button id="view-cart-btn" class="btn btn-secondary">VIEW CART</button>
+            <button id="checkout-btn" class="btn btn-primary">CHECKOUT</button>
+        </div>
+    </div>
+
     <!-- SCRIPTS -->
+    <script src="js/cart.js"></script>
+    <script src="js/chat.js"></script>
     <script src="js/product-detail.js"></script>
 </body>
 </html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review & Pay - BigSize Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/review.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>Bigsize Fashion</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html#home" class="nav-link">HOME</a>
+                <a href="products.html" class="nav-link">PRODUCT</a>
+                <a href="index.html#about" class="nav-link">ABOUT</a>
+            </nav>
+            <div class="header-icons">
+                <button class="icon-btn" title="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <button class="icon-btn" title="Cart" style="position: relative;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span id="cart-count" style="display: none;"></span>
+                </button>
+                <button class="icon-btn" title="Messages">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </button>
+                <div class="account-wrap">
+                    <button class="icon-btn" title="Account" id="account-btn" type="button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                    <div id="account-dropdown" class="account-dropdown" role="menu" aria-hidden="true">
+                        <div class="account-dropdown__header">
+                            <img id="account-avatar" class="account-dropdown__avatar" src="assets/image/product-1.jpg" alt="avatar">
+                            <div class="account-dropdown__name" id="account-name">Guest</div>
+                            <button class="account-dropdown__close" id="account-dropdown-close" aria-label="Close" type="button">✕</button>
+                        </div>
+                        <button class="account-dropdown__item" id="menu-profile" type="button">
+                            <span class="account-dropdown__icon">👤</span> Profile
+                        </button>
+                        <button class="account-dropdown__item" id="menu-orders" type="button">
+                            <span class="account-dropdown__icon">🧾</span> My order
+                        </button>
+                        <button class="account-dropdown__item danger" id="menu-logout" type="button">
+                            <span class="account-dropdown__icon">⎋</span> Log out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="review-container">
+        <!-- PROGRESS INDICATOR -->
+        <div class="progress-bar">
+            <div class="progress-steps">
+                <div class="progress-step completed">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Shipping</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step active">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Review</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                    <span class="step-number">3</span>
+                    <span class="step-label">Payment</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-content">
+            <!-- LEFT COLUMN: REVIEW DETAILS -->
+            <div class="review-section">
+                <!-- ACCOUNT SECTION -->
+                <div class="review-block">
+                    <div class="review-header">
+                        <h3>Account</h3>
+                        <a href="checkout.html" class="change-link">Change</a>
+                    </div>
+                    <p id="review-email" class="review-text">user@example.com</p>
+                </div>
+
+                <!-- SHIPPING ADDRESS -->
+                <div class="review-block">
+                    <div class="review-header">
+                        <h3>Ship to</h3>
+                        <a href="checkout.html" class="change-link">Change</a>
+                    </div>
+                    <p id="review-address" class="review-text">123 Main St, Apt 4B, New York, NY 10001, United States</p>
+                    <p id="review-phone" class="review-text">+1 (555) 000-0000</p>
+                </div>
+
+                <!-- SHIPPING METHOD -->
+                <div class="review-block">
+                    <div class="review-header">
+                        <h3>Shipping method</h3>
+                        <a href="checkout.html" class="change-link">Change</a>
+                    </div>
+                    <p id="review-shipping" class="review-text">Standard Shipping - FREE</p>
+                </div>
+
+                <!-- PAYMENT METHOD -->
+                <div class="review-block">
+                    <div class="review-header">
+                        <h3>Payment method</h3>
+                        <a href="#payment-selection" class="change-link">Change</a>
+                    </div>
+                    <div id="payment-selection" class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="qr" checked>
+                            <span>QR Code Payment</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="cod">
+                            <span>Cash on Delivery (COD)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: ORDER SUMMARY -->
+            <aside class="order-summary">
+                <h3>Order Summary</h3>
+                <div id="summary-items" class="summary-items"></div>
+                
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span id="summary-subtotal">$0.00</span>
+                </div>
+                
+                <div class="summary-line">
+                    <span>Shipping</span>
+                    <span id="summary-shipping">FREE</span>
+                </div>
+
+                <div class="summary-line total">
+                    <span>Total</span>
+                    <span id="summary-total">$0.00</span>
+                </div>
+
+                <button id="pay-now-btn" class="btn btn-primary btn-block">Pay Now</button>
+                <button id="back-to-checkout" class="btn btn-secondary btn-block">Back to Checkout</button>
+            </aside>
+        </div>
+    </main>
+
+    <!-- CART SIDEBAR -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>SHOPPING CART</h2>
+            <button id="cart-close" class="cart-close">×</button>
+        </div>
+        <div id="cart-items" class="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">$0.00</span>
+            </div>
+            <button id="view-cart-btn" class="btn btn-secondary">VIEW CART</button>
+            <button id="checkout-btn" class="btn btn-primary">CHECKOUT</button>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/review.js"></script>
+</body>
+</html>

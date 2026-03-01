@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful - BigSize Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/success.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>Bigsize Fashion</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html#home" class="nav-link">HOME</a>
+                <a href="products.html" class="nav-link">PRODUCT</a>
+                <a href="index.html#about" class="nav-link">ABOUT</a>
+            </nav>
+            <div class="header-icons">
+                <button class="icon-btn" title="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <button class="icon-btn" title="Messages">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="success-container">
+        <div class="success-content">
+            <!-- SUCCESS ICON -->
+            <div class="success-icon">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+
+            <!-- SUCCESS MESSAGE -->
+            <h1 class="success-title">Payment Successful!</h1>
+            <p id="success-message" class="success-subtitle">Congratulations, your payment was successfully processed.</p>
+
+            <!-- ORDER DETAILS -->
+            <div class="order-details">
+                <div class="detail-row">
+                    <span class="detail-label">Order Number</span>
+                    <span id="order-number" class="detail-value">---</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Total Amount</span>
+                    <span id="total-amount" class="detail-value">$0.00</span>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="action-buttons">
+                <button id="continue-shopping-btn" class="btn btn-primary">Continue Shopping</button>
+                <button id="home-btn" class="btn btn-secondary">Home</button>
+            </div>
+
+            <!-- ORDER SUMMARY -->
+            <div class="order-summary-section">
+                <h3>Order Summary</h3>
+                <div id="summary-items" class="summary-items"></div>
+                
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span id="summary-subtotal">$0.00</span>
+                </div>
+                
+                <div class="summary-line">
+                    <span>Shipping</span>
+                    <span id="summary-shipping">FREE</span>
+                </div>
+
+                <div class="summary-line total">
+                    <span>Total</span>
+                    <span id="summary-total">$0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER LINKS -->
+        <footer class="success-footer">
+            <p><a href="#">Refund Policy</a></p>
+            <p><a href="#">Privacy Policy</a></p>
+            <p><a href="#">Terms Of Service</a></p>
+            <p><a href="#">Legal Notice</a></p>
+            <p><a href="#">Contact Information</a></p>
+        </footer>
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="js/success.js"></script>
+</body>
+</html>
